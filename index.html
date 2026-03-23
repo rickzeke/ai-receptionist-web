@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI客服/智能前台 — 本地服务商家版</title>
+  <meta name="description" content="面向本地服务商家的AI接待Widget，一键嵌入，提供智能接待、FAQ应答、预约引导服务。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}:root{--primary:#4A90D9;--primary-dark:#3A7BC8;--primary-bg:#EEF4FB;--text-dark:#1A202C;--text-mid:#4A5568;--text-light:#718096;--border:#E2E8F0;--white:#FFFFFF;--shadow:0 4px 24px rgba(0,0,0,0.08);--shadow-lg:0 12px 48px rgba(0,0,0,0.12);--radius:16px;--radius-sm:10px;--wp:#4A90D9}html{scroll-behavior:smooth}body{font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;color:var(--text-dark);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px}.ni{max-width:1200px;margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between}.nl{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--text-dark);text-decoration:none}.ni-icon{width:36px;height:36px;background:var(--primary);border-radius:10px;display:flex;align-items:center;justify-content:center}.nlinks{display:flex;align-items:center;gap:32px;list-style:none}.nlinks a{text-decoration:none;color:var(--text-mid);font-size:15px;font-weight:500;transition:color 0.2s}.nlinks a:hover{color:var(--primary)}.ncta{background:var(--primary)!important;color:#fff!important;padding:8px 20px;border-radius:var(--radius-sm);font-weight:600!important;transition:background 0.2s,transform 0.15s}.ncta:hover{background:var(--primary-dark)!important;transform:translateY(-1px)}.hero{padding:160px 24px 100px;background:linear-gradient(160deg,#0F1B2D 0%,#1A2D4A 50%,#0F2040 100%);position:relative;overflow:hidden}.hero::before{content:;position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 70% 50%,rgba(74,144,217,0.18) 0%,transparent 70%),radial-gradient(ellipse 40% 60% at 20% 80%,rgba(74,144,217,0.1) 0%,transparent 60%);pointer-events:none}.hi{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;z-index:1}.hbadge{display:inline-flex;align-items:center;gap:8px;background:rgba(74,144,217,0.15);border:1px solid rgba(74,144,217,0.3);color:#7CB9EE;font-size:13px;font-weight:600;padding:6px 14px;border-radius:100px;margin-bottom:24px;letter-spacing:0.5px}.hdot{width:6px;height:6px;background:#4ADE80;border-radius:50%;animation:pd 2s ease-in-out infinite}@keyframes pd{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}.hero h1{font-size:52px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:20px;letter-spacing:-0.02em}.hero h1 span{background:linear-gradient(135deg,#4A90D9,#7CB9EE);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.hsub{font-size:18px;color:rgba(255,255,255,0.6);line-height:1.7;margin-bottom:36px;max-width:480px}.hact{display:flex;gap:16px;flex-wrap:wrap}.btn-p{display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:#fff;padding:14px 28px;border-radius:var(--radius-sm);font-weight:600;font-size:15px;text-decoration:none;transition:background 0.2s,transform 0.15s,box-shadow 0.2s;border:none;cursor:pointer;box-shadow:0 4px 16px rgba(74,144,217,0.4)}.btn-p:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 6px 24px rgba(74,144,217,0.5)}.btn-s{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.85);padding:14px 28px;border-radius:var(--radius-sm);font-weight:600;font-size:15px;text-decoration:none;border:1px solid rgba(255,255,255,0.15);transition:background 0.2s,transform 0.15s;cursor:pointer}.btn-s:hover{background:rgba(255,255,255,0.12);transform:translateY(-2px)}.hv{position:relative}.hm{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius);padding:20px;backdrop-filter:blur(8px)}.mb{display:flex;align-items:center;gap:6px;margin-bottom:14px}.md{width:10px;height:10px;border-radius:50%}.md:nth-child(1){background:#FF5F57}.md:nth-child(2){background:#FFBD2E}.md:nth-child(3){background:#28CA41}.mu{flex:1;background:rgba(255,255,255,0.06);border-radius:6px;padding:5px 12px;font-size:12px;color:rgba(255,255,255,0.4);text-align:center}.mb2{background:rgba(255,255,255,0.97);border-radius:var(--radius-sm);overflow:hidden}.msh{background:#fff;border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;justify-content:space-between}.msh .sn{font-weight:700;font-size:15px;color:var(--text-dark)}.msh .snav{display:flex;gap:16px;font-size:13px;color:var(--text-light)}.msb{padding:24px 20px;font-size:13px;color:var(--text-mid)}.msb h3{font-size:16px;color:var(--text-dark);margin-bottom:8px}.msb p{margin-bottom:8px;line-height:1.5}.msb .mbtn{display:inline-block;background:var(--primary);color:#fff;padding:8px 16px;border-radius:6px;font-size:13px;margin-top:8px}.demo-sec{padding:100px 24px;background:var(--primary-bg)}.si{max-width:1200px;margin:0 auto}.sl{text-align:center;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--primary);margin-bottom:12px}.st{text-align:center;font-size:36px;font-weight:800;color:var(--text-dark);margin-bottom:16px;letter-spacing:-0.02em}.ss{text-align:center;font-size:17px;color:var(--text-mid);max-width:600px;margin:0 auto 56px;line-height:1.7}.dfw{background:#fff;border-radius:20px;box-shadow:var(--shadow-lg);overflow:hidden;border:1px solid var(--border)}.dt{background:#1A202C;padding:14px 24px;display:flex;align-items:center;gap:12px}.dd{display:flex;gap:6px}.dd span{width:12px;height:12px;border-radius:50%}.dd span:nth-child(1){background:#FF5F57}.dd span:nth-child(2){background:#FFBD2E}.dd span:nth-child(3){background:#28CA41}.du{flex:1;background:rgba(255,255,255,0.08);border-radius:8px;padding:8px 16px;font-size:13px;color:rgba(255,255,255,0.5);text-align:center;font-family:Inter,monospace}.db{display:grid;grid-template-columns:1fr 360px;height:560px}.dms{border-right:1px solid var(--border);overflow-y:auto;position:relative}.mnav{background:#fff;border-bottom:1px solid var(--border);padding:0 32px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}.mnav .brand{font-weight:800;font-size:18px;color:var(--text-dark)}.mnav ul{display:flex;gap:28px;list-style:none}.mnav ul a{text-decoration:none;color:var(--text-mid);font-size:14px;font-weight:500}.mc{padding:48px 40px}.mc h2{font-size:28px;font-weight:800;color:var(--text-dark);margin-bottom:14px;line-height:1.3}.mc>p{font-size:15px;color:var(--text-mid);margin-bottom:24px;line-height:1.7}.mcr{display:flex;gap:12px;margin-bottom:40px}.mcta{display:inline-block;background:var(--primary);color:#fff;padding:10px 22px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none}.mctao{display:inline-block;border:1.5px solid var(--border);color:var(--text-mid);padding:10px 22px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none}.mgr{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}.mc2{background:var(--primary-bg);border-radius:12px;padding:20px}.mc2 .lbl{font-size:12px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}.mc2 .val{font-size:15px;font-weight:600;color:var(--text-dark)}.dp{position:relative;background:#F8FAFC}.aw{position:absolute;bottom:0;right:0;z-index:200;font-family:Inter,-apple-system,sans-serif}.wb{position:absolute;bottom:20px;right:20px;width:60px;height:60px;background:var(--wp);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 20px rgba(74,144,217,0.45);transition:transform 0.2s,box-shadow 0.2s}.wb:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(74,144,217,0.55)}.wb svg{width:28px;height:28px;fill:#fff}.wb .badge{position:absolute;top:-2px;right:-2px;width:18px;height:18px;background:#EF4444;border-radius:50%;font-size:11px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #F8FAFC;animation:bp 2s ease-in-out infinite}@keyframes bp{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}.ww{position:absolute;bottom:90px;right:0;width:360px;height:520px;background:#fff;border-radius:20px;box-shadow:0 16px 60px rgba(0,0,0,0.18),0 4px 16px rgba(0,0,0,0.08);display:flex;flex-direction:column;overflow:hidden;transform-origin:bottom right;transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),opacity 0.25s;opacity:0;transform:scale(0.85) translateY(20px);pointer-events:none}.ww.open{opacity:1;transform:scale(1) translateY(0);pointer-events:all}.wh{background:var(--wp);padding:18px 20px;display:flex;align-items:center;gap:12px}.wa{width:42px;height:42px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}.whi{flex:1}.whn{font-size:15px;font-weight:700;color:#fff}.whs{font-size:12px;color:rgba(255,255,255,0.75);display:flex;align-items:center;gap:5px}.wsd{width:7px;height:7px;background:#4ADE80;border-radius:50%;animation:glow 2s ease-in-out infinite}@keyframes glow{0%,100%{opacity:1}50%{opacity:0.5}}.wc{width:32px;height:32px;background:rgba(255,255,255,0.15);border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s}.wc:hover{background:rgba(255,255,255,0.25)}.wc svg{width:16px;height:16px;fill:#fff}.wm{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}.wm::-webkit-scrollbar{width:4px}.wm::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:4px}.msg{display:flex;gap:8px;animation:mi 0.3s ease-out}@keyframes mi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.msg.ai{align-items:flex-start}.msg.user{flex-direction:row-reverse}.ma{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:2px}.msg.ai .ma{background:var(--wp);color:#fff}.msg.user .ma{background:#E2E8F0;color:var(--text-mid)}.mbb{max-width:75%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.55;word-break:break-word}.msg.ai .mbb{background:#F1F5F9;color:var(--text-dark);border-bottom-left-radius:4px}.msg.user .mbb{background:var(--wp);color:#fff;border-bottom-right-radius:4px}.ty{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#F1F5F9;border-radius:14px;border-bottom-left-radius:4px;width:fit-content;font-size:13px;color:var(--text-light)}.td{display:flex;gap:3px}.td span{width:6px;height:6px;background:#94A3B8;border-radius:50%;animation:tyb 1.2s ease-in-out infinite}.td span:nth-child(2){animation-delay:0.2s}.td span:nth-child(3){animation-delay:0.4s}@keyframes tyb{0%,60%,100%{transform:translateY(0);opacity:0.4}30%{transform:translateY(-6px);opacity:1}}.wq{padding:8px 12px 4px;display:flex;gap:6px;flex-wrap:wrap}.qb{padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--wp);background:transparent;color:var(--wp);transition:all 0.2s;white-space:nowrap}.qb:hover{background:var(--wp);color:#fff}.wia{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:flex-end}.wt{flex:1;border:1.5px solid var(--border);border-radius:12px;padding:10px 14px;font-size:14px;font-family:Inter,sans-serif;color:var(--text-dark);resize:none;outline:none;max-height:100px;transition:border-color 0.2s;line-height:1.5}.wt:focus{border-color:var(--wp)}.wt::placeholder{color:#A0AEC0}.wsend{width:40px;height:40px;background:var(--wp);border:none;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s,transform 0.15s;flex-shrink:0}.wsend:hover{background:var(--primary-dark);transform:scale(1.05)}.wsend svg{width:18px;height:18px;fill:#fff}.features{padding:100px 24px;background:#fff}.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.fc{background:var(--primary-bg);border-radius:var(--radius);padding:36px 28px;transition:transform 0.2s,box-shadow 0.2s,border-color 0.2s;border:1px solid transparent}.fc:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(74,144,217,0.15)}.fi{width:52px;height:52px;background:var(--primary);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px}.fi svg{width:26px;height:26px;fill:#fff}.fc h3{font-size:19px;font-weight:700;color:var(--text-dark);margin-bottom:10px}.fc p{font-size:15px;color:var(--text-mid);line-height:1.7}.pricing{padding:100px 24px;background:var(--primary-bg)}.pg{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:800px;margin:0 auto}.pc{background:#fff;border-radius:var(--radius);padding:40px 36px;border:2px solid var(--border);transition:transform 0.2s,box-shadow 0.2s,border-color 0.2s;position:relative}.pc.featured{border-color:var(--primary);box-shadow:0 8px 32px rgba(74,144,217,0.18)}.pc:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}.pbadge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--primary);color:#fff;font-size:12px;font-weight:700;padding:4px 18px;border-radius:100px;letter-spacing:0.5px;white-space:nowrap}.pname{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-light);margin-bottom:10px}.pprice{font-size:44px;font-weight:800;color:var(--text-dark);letter-spacing:-0.03em;margin-bottom:4px}.pprice span{font-size:18px;font-weight:600;color:var(--text-light)}.pdesc{font-size:14px;color:var(--text-mid);margin-bottom:28px;line-height:1.6}.pfl{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:32px}.pfl li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text-mid)}.pfl li .chk{width:20px;height:20px;background:rgba(74,144,217,0.12);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}.pfl li .chk svg{width:12px;height:12px;fill:var(--primary)}.pbtn{display:block;text-align:center;padding:13px;border-radius:var(--radius-sm);font-weight:700;font-size:15px;text-decoration:none;transition:all 0.2s}.pbtn.primary{background:var(--primary);color:#fff;box-shadow:0 4px 16px rgba(74,144,217,0.35)}.pbtn.primary:hover{background:var(--primary-dark);transform:translateY(-1px)}.pbtn.outline{background:transparent;color:var(--primary);border:2px solid var(--primary)}.pbtn.outline:hover{background:var(--primary);color:#fff}footer{background:#0F1B2D;padding:60px 24px 32px}.fi2{max-width:1200px;margin:0 auto}.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}.fb p{font-size:14px;color:rgba(255,255,255,0.4);line-height:1.7;margin-top:12px;max-width:280px}.fc2 h4{color:rgba(255,255,255,0.85);font-size:14px;font-weight:700;margin-bottom:16px}.fc2 ul{list-style:none;display:flex;flex-direction:column;gap:10px}.fc2 ul a{text-decoration:none;color:rgba(255,255,255,0.45);font-size:14px;transition:color 0.2s}.fc2 ul a:hover{color:rgba(255,255,255,0.85)}.fb2{border-top:1px solid rgba(255,255,255,0.08);padding-top:28px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:rgba(255,255,255,0.3)}.flinks{display:flex;gap:24px}.flinks a{text-decoration:none;color:rgba(255,255,255,0.4);font-size:13px;transition:color 0.2s}.flinks a:hover{color:rgba(255,255,255,0.75)}.fu{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}.fu.visible{opacity:1;transform:translateY(0)}@media(max-width:1024px){.hi{grid-template-columns:1fr;gap:48px}.hero{padding:120px 24px 80px}.hero h1{font-size:40px}.hv{display:none}.fg{grid-template-columns:1fr}.db{grid-template-columns:1fr;height:auto}.dp{height:560px;position:relative}.ft{grid-template-columns:1fr 1fr;gap:32px}}@media(max-width:640px){.hero h1{font-size:32px}.st{font-size:28px}.pg{grid-template-columns:1fr}.ft{grid-template-columns:1fr}.fb2{flex-direction:column;gap:16px;text-align:center}.ww{width:calc(100vw - 32px);right:-8px;height:480px}.nlinks{display:none}}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="ni">
+      <a href="#" class="nl">
+        <div class="ni-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg></div>
+        AI前台
+      </a>
+      <ul class="nlinks">
+        <li><a href="#demo">演示</a></li>
+        <li><a href="#features">功能</a></li>
+        <li><a href="#pricing">定价</a></li>
+        <li><a href="config.html" class="ncta">免费配置</a></li>
+      </ul>
+    </div>
+  </nav>
+  <section class="hero">
+    <div class="hi">
+      <div>
+        <div class="hbadge"><div class="hdot"></div>专注本地服务 · 24/7 智能接待</div>
+        <h1>您的<span>AI 接待员</span><br/>已就位</h1>
+        <p class="hsub">一键嵌入商家网页，AI 自动应答价格咨询、预约引导、营业时间查询，留住每一位潜在客户。</p>
+        <div class="hact">
+          <a href="config.html" class="btn-p">免费配置我的AI接待员</a>
+          <a href="#demo" class="btn-s">查看演示</a>
+        </div>
+      </div>
+      <div class="hv">
+        <div class="hm">
+          <div class="mb"><div class="md"></div><div class="md"></div><div class="md"></div><div class="mu">yoursite.com</div></div>
+          <div class="mb2">
+            <div class="msh"><span class="sn">微笑牙科</span><span class="snav">首页 服务 价格 预约</span></div>
+            <div class="msb">
+              <h3>专业口腔，温暖服务</h3>
+              <p>提供种植牙、正異、美白等全科服务</p>
+              <p>营业时间：周一至周六 9:00-18:00</p>
+              <div class="mbtn">立即预约</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="demo-sec" id="demo">
+    <div class="si">
+      <div class="sl">Live Demo</div>
+      <div class="st">在下方体验完整AI接待</div>
+      <div class="ss">点击右下角气泡，开启与AI接待员的对话——支持价格咨询、预约引导、营业时间查询</div>
+      <div class="dfw">
+        <div class="dt">
+          <div class="dd"><span></span><span></span><span></span></div>
+          <div class="du">yoursite.com &mdash; AI接待演示</div>
+        </div>
+        <div class="db">
+          <div class="dms">
+            <div class="mnav">
+              <div class="brand">微笑牙科</div>
+              <ul>
+                <li><a href="#">首页</a></li>
+                <li><a href="#">服务项目</a></li>
+                <li><a href="#">医生团队</a></li>
+                <li><a href="#">关于我们</a></li>
+              </ul>
+            </div>
+            <div class="mc">
+              <h2>专业口腔诊疗<br/>让每一次笑容更臂信</h2>
+              <p>微笑牙科诊所汇聚资深口腔医疗团队，引进国际先进设备，为您提供种植牙、正異修复、牙齿美白等一站式服务。</p>
+              <div class="mcr">
+                <a href="#" class="mcta">立即预约</a>
+                <a href="#" class="mctao">了解价格</a>
+              </div>
+              <div class="mgr">
+                <div class="mc2"><div class="lbl">营业时间</div><div class="val">周一至周六 9:00-18:00</div></div>
+                <div class="mc2"><div class="lbl">联系电话</div><div class="val">010-8888-8888</div></div>
+                <div class="mc2"><div class="lbl">诊所地址</div><div class="val">朝阳区建国路 88号</div></div>
+                <div class="mc2"><div class="lbl">种植牙价格</div><div class="val">&yen;8,800 起</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="dp">
+            <div class="aw" id="aiWidget">
+              <div class="wb" id="widgetBubble" onclick="toggleWidget()">
+                <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+                <div class="badge" id="wBadge">1</div>
+              </div>
+              <div class="ww" id="widgetWin">
+                <div class="wh">
+                  <div class="wa">&#x1F4AC;</div>
+                  <div class="whi">
+                    <div class="whn" id="wname">AI接待员</div>
+                    <div class="whs"><div class="wsd"></div>在线 &middot; 随时为您服务</div>
+                  </div>
+                  <button class="wc" onclick="toggleWidget()"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+                </div>
+                <div class="wm" id="wMsgs"></div>
+                <div class="wq" id="wQuick"></div>
+                <div class="wia">
+                  <textarea class="wt" id="wInput" rows="1" placeholder="输入您的问题..." onkeydown="handleKey(event)" oninput="autoGrow(this)"></textarea>
+                  <button class="wsend" onclick="sendMsg()"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="features" id="features">
+    <div class="si">
+      <div class="sl">核心功能</div>
+      <div class="st">为什么商家都在用AI前台</div>
+      <div class="ss">专专为本地服务场景打造，懂行业、懂客户、懂转化</div>
+      <div class="fg">
+        <div class="fc fu">
+          <div class="fi"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div>
+          <h3>7&times;24 小时在线</h3>
+          <p>AI接待员永不下班，深夜、凌晨、节假日都能即时响应每一位访客，不错过任何成交机会。</p>
+        </div>
+        <div class="fc fu">
+          <div class="fi"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+          <h3>行业知识库</h3>
+          <p>内置牙科、汽修、美容等行业的专属FAQ，可根据商家配置自定义问答逻辑，回答更专业。</p>
+        </div>
+        <div class="fc fu">
+          <div class="fi"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg></div>
+          <h3>智能预约引导</h3>
+          <p>自动识别预约意向，引导客户提供联系方式或直接跳转预约页面，提升到店转化率。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="pricing" id="pricing">
+    <div class="si">
+      <div class="sl">定价</div>
+      <div class="st">选择适合您的方案</div>
+      <div class="ss">无论是初创还是成长，都有理想的选择</div>
+      <div class="pg">
+        <div class="pc">
+          <div class="pname">Free MVP</div>
+          <div class="pprice">免费<span>/ 永久</span></div>
+          <div class="pdesc">适合初步试用，收集第一手反馈</div>
+          <ul class="pfl">
+            <li><div class="chk"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>1 个商家帐户</li>
+            <li><div class="chk"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>基础快捷按钮</li>
+            <li><div class="chk"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>10 条常见FAQ</li>
+            <li><div class="chk"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>本地存储对话</li>
+            <li><div class="chk"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>基础嵌入代码生成</li>
+          </ul>
+          <a href="config.html" class="pbtn outline">立即开始</a>
+        </div>
+        <div class="pc featured">
+          <div class="pbadge">最受欢迎</div>
+          <div class="pname">Pro 企业版</div>
+          <div class="pprice">&yen;99<span>/ 月</span></div>
+          <div class="pdesc">适合有较大流量客户的商家</div>
+          <ul class="pfl">
+            <li><div class="chk"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>无限商家帐户</li>
+            <li><div class="chk"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>自定义FAQ无限制</li>
+            <li><div class="chk"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>AI 词典调优</li>
+            <li><div class="chk"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>微信客服绑定</li>
+            <li><div class="chk"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>专属接待员美术</li>
+            <li><div class="chk"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>高级数据分析</li>
+          </ul>
+          <a href="config.html" class="pbtn primary">立即升级</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="fi2">
+      <div class="ft">
+        <div class="fb">
+          <a href="#" class="nl" style="color:#fff">
+            <div class="ni-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg></div>
+            AI前台
+          </a>
+          <p>面向本地服务商家的AI接待解决方案，帮助商家提升客户活小时间、立即响应每一位潜在客户。</p>
+        </div>
+        <div class="fc2">
+          <h4>产品</h4>
+          <ul>
+            <li><a href="#">AI接待Widget</a></li>
+            <li><a href="config.html">配置后台</a></li>
+            <li><a href="#pricing">定价方案</a></li>
+            <li><a href="#">嵌入指南</a></li>
+          </ul>
+        </div>
+        <div class="fc2">
+          <h4>行业</h4>
+          <ul>
+            <li><a href="#">牙科</a></li>
+            <li><a href="#">汽修</a></li>
+            <li><a href="#">美容院</a></li>
+            <li><a href="#">宠物店</a></li>
+          </ul>
+        </div>
+        <div class="fc2">
+          <h4>支持</h4>
+          <ul>
+            <li><a href="#">帮助中心</a></li>
+            <li><a href="#">API文档</a></li>
+            <li><a href="#">联系我们</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fb2">
+        <span>&copy; 2026 AI前台 — 所有版权保留</span>
+        <div class="flinks">
+          <a href="#">隐私政策</a>
+          <a href="#">服务条款</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script>
+// Widget state
+var widgetOpen = false;
+var hasUnread = true;
+var storeName = '微笑牙科';
+var storeHours = '周一至周六 9:00-18:00';
+var storePhone = '010-8888-8888';
+var storePrice = '种植牙 ¥8,800 起';
+var storeAddr = '朝阳区建国路 88号';
+var storeBooking = '预约请操作 或联系 010-8888-8888';
+
+var quickReplies = ['咨询价格', '预约时间', '营业时间', '打电话'];
+var quickKeys = ['price', 'booking', 'hours', 'phone'];
+
+function toggleWidget() {
+  widgetOpen = !widgetOpen;
+  var win = document.getElementById('widgetWin');
+  var badge = document.getElementById('wBadge');
+  if (widgetOpen) {
+    win.classList.add('open');
+    badge.style.display = 'none';
+    hasUnread = false;
+    // Load history
+    var hist = localStorage.getItem('ai_widget_hist_' + location.pathname);
+    if (hist) {
+      var msgs = document.getElementById('wMsgs');
+      msgs.innerHTML = hist;
+      msgs.scrollTop = msgs.scrollHeight;
+    } else {
+      // Welcome message
+      addMsg('ai', '您好，欢迎来到 ' + storeName + '！我是AI接待员，尽管有什么想咨询的，都可以直接问我！' );
+    }
+  } else {
+    win.classList.remove('open');
+  }
+}
+
+function addMsg(type, text) {
+  var msgs = document.getElementById('wMsgs');
+  var div = document.createElement('div');
+  div.className = 'msg ' + type;
+  var ava = type === 'ai' ? '♥' : '☺';
+  div.innerHTML = '<div class=\'ma\'>' + ava + '</div><div class=\'mbb\'>' + escapeHtml(text) + '</div>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  saveHistory();
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function saveHistory() {
+  var msgs = document.getElementById('wMsgs');
+  localStorage.setItem('ai_widget_hist_' + location.pathname, msgs.innerHTML);
+}
+
+function showTyping() {
+  var msgs = document.getElementById('wMsgs');
+  var div = document.createElement('div');
+  div.className = 'msg ai';
+  div.id = 'typingEl';
+  div.innerHTML = '<div class=\'ma\'>♥</div><div class=\'ty\'><div class=\'td\'><span></span><span></span><span></span></div>正在输入...</div>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function removeTyping() {
+  var el = document.getElementById('typingEl');
+  if (el) el.remove();
+}
+
+function getAIResponse(text) {
+  var t = text.trim().toLowerCase();
+  if (t.includes('\u4ef7') || t.includes('\u591a\u5c11') || t.includes('price') || t.includes('cost')) {
+    return '\u8fd9\u4f4d\u8001\u5e08\uff0c\u6211\u4eec' + storeName + '\u7684\u4ef7\u683c\u5982\u4e0b\uff1a\n\u2460 \u79cd\u690d\u7259\uff1a\uffa58,800 \u8d77\n\u2461 \u6b63\u7570\u4fee\u590d\uff1a\uffa54,500 \u8d77\n\u2462 \u725a\u9f7f\u7f8e\u767d\uff1a\uffa52,200 \u8d77\n\u66f4\u591a\u4ef7\u683c\u6b22\u8fce\u54a8\u8be2\uff01';
+  }
+  if (t.includes('\u8425\u4e1a') || t.includes('\u65f6\u95f4') || t.includes('\u5f00\u95e8') || t.includes('hours')) {
+    return '\u6211\u4eec\u7684\u8425\u4e1a\u65f6\u95f4\u662f\uff1a\n\u2460 \u5468\u4e00\u81f3\u5468\u516d\uff1a9:00 - 18:00\n\u2461 \u5468\u65e5\u4f11\u606f\n\n\u8bf7\u52a1\u5c3d\u91cf\u5728\u8425\u4e1a\u65f6\u95f4\u5185\u5148\u6765\u8bbf\uff0c\u8c22\u8c22\uff01';
+  }
+  if (t.includes('\u9884\u7ea6') || t.includes('\u9884\u5b9a') || t.includes('\u9875\u9762') || t.includes('book')) {
+    return '\u6b22\u8fce\u63a5\u53d7\u9884\u7ea6\uff01\u6709\u4ee5\u4e0b\u51e0\u79cd\u65b9\u5f0f\uff1a\n\u2460 \u70b9\u51fb\u9875\u9762\u4e0a\u65b9\u201c\u7acb\u5373\u9884\u7ea6\u201d\u6309\u94ae\n\u2461 \u76f4\u63a5\u6253\u7535\u8bdd\uff1a' + storePhone + '\n\u2462 \u5728\u7ebf\u7559\u8a00\uff0c\u6211\u4eec\u4f1a\u5c3d\u5feb\u8054\u7cfb\u60a8\n\n\u6211\u4eec\u7684\u9884\u7ea6\u533b\u751f\u4f1a\u7b49\u60a8\u54e6\uff01';
+  }
+  if (t.includes('\u7535\u8bdd') || t.includes('\u8054\u7cfb') || t.includes('phone') || t.includes('tel')) {
+    return '\u60a8\u53ef\u4ee5\u901a\u8fc7\u4ee5\u4e0b\u65b9\u5f0f\u8054\u7cfb\u6211\u4eec\uff1a\n\u2460 \u7535\u8bdd\uff1a' + storePhone + '\n\u2461 \u5fae\u4fe1\uff1aAIReceptionist\n\u2462 \u5730\u5740\uff1a' + storeAddr + '\n\n\u6211\u4eec\u7684\u5ba2\u670d\u4f1a\u4e00\u5c0f\u65f6\u5185\u56de\u590d\u60a8\uff01';
+  }
+  if (t.includes('\u5730\u5740') || t.includes('\u8def') || t.includes('\u5730') || t.includes('address')) {
+    return '\u6211\u4eec\u7684\u8bca\u6240\u5730\u5740\u662f\uff1a\n' + storeAddr + '\n\n\u5112\u503c\u63a8\u8350\uff1a\u5148\u6253\u7535\u8bdd\u786e\u8ba4\u95f4\u9694\u6709\u7a7a\uff0c\u518d\u8fdb\u5e97\u8bfa\uff01';
+  }
+  return '\u60a8\u597d\uff0c\u6211\u662f' + storeName + '\u7684AI\u63a5\u5f85\u5458\uff01\n\n\u6709\u4ec0\u4e48\u60f3\u54a8\u8be2\u7684\uff0c\u6b22\u8fce\u968f\u65f6\u95ee\u6211\uff0c\u6211\u4f1a\u5c3d\u5fc3\u56de\u7b54\u60a8\uff01\n\n\u4f60\u4e5f\u53ef\u4ee5\u70b9\u51fb\u4e0b\u65b9\u5feb\u6377\u6309\u94ae\u8fdb\u884c\u54a8\u8be2\u54e6\uff01';
+}
+function sendMsg() {
+  var inp = document.getElementById('wInput');
+  var text = inp.value.trim();
+  if (!text) return;
+  addMsg('user', text);
+  inp.value = '';
+  inp.style.height = 'auto';
+  showTyping();
+  var delay = 1000 + Math.random() * 1000;
+  setTimeout(function() {
+    removeTyping();
+    addMsg('ai', getAIResponse(text));
+    updateQuickButtons();
+  }, delay);
+}
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMsg();
+  }
+}
+function autoGrow(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+}
+function updateQuickButtons() {
+  var qDiv = document.getElementById('wQuick');
+  qDiv.innerHTML = '';
+  quickReplies.forEach(function(label, i) {
+    var btn = document.createElement('button');
+    btn.className = 'qb';
+    btn.textContent = label;
+    btn.onclick = function() { handleQuick(quickKeys[i]); };
+    qDiv.appendChild(btn);
+  });
+}
+function handleQuick(key) {
+  var texts = {
+    price: '咨询价格',
+    booking: '想要预约',
+    hours: '营业时间是？',
+    phone: '打电话号码'
+  };
+  document.getElementById('wInput').value = texts[key];
+  sendMsg();
+}
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, {threshold: 0.1});
+document.querySelectorAll('.fu').forEach(function(el) { observer.observe(el); });
+updateQuickButtons();
+</script>
+</body>
+</html>
